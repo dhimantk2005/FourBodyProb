@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinAuth - Secure Identity Verification</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Loading State -->
+        <div id="check-container" class="auth-card card animate-fade-up" style="text-align: center; padding: 3rem;">
+            <div class="loader" style="margin-bottom: 1.5rem;">
+                <span class="material-icons-round animate-spin" style="font-size: 3rem; color: var(--accent-color);">donut_large</span>
+            </div>
+            <h3>Verifying Identity</h3>
+            <p>Please wait while we securely check your credentials...</p>
+        </div>
+
+        <!-- Onboarding Form -->
+        <div id="onboarding-container" class="auth-card card animate-fade-up hidden">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <span class="material-icons-round" style="font-size: 3rem; color: var(--primary-color);">person_add</span>
+                <h2>Complete Profile</h2>
+                <p>One last step to secure your account</p>
+            </div>
+
+            <form id="onboarding-form">
+                <div class="input-group">
+                    <label for="name">Full Legal Name</label>
+                    <input type="text" id="name" placeholder="e.g. John Doe" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="country">Country of Residence</label>
+                    <select id="country" onchange="toggleAadhaar()" required>
+                        <option value="">Select Country</option>
+                        <option value="India">India</option>
+                        <option value="USA">United States</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div id="aadhaar-group" class="input-group hidden animate-fade-in">
+                    <label for="aadhaar">Aadhaar Number</label>
+                    <input type="text" id="aadhaar" placeholder="XXXX XXXX XXXX" maxlength="12">
+                </div>
+
+                <div class="input-group">
+                    <label for="kyc-status">KYC Status</label>
+                    <select id="kyc-status" required>
+                        <option value="pending">Not Completed</option>
+                        <option value="verified">Already Verified (Demo)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Create Secure Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/auth.js"></script>
+    <style>
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .animate-spin { animation: spin 1s linear infinite; }
+    </style>
+</body>
+</html>

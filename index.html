@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinAuth - Secure Lending Platform</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar animate-fade-in">
+        <div class="logo">
+            <span class="material-icons-round">account_balance_wallet</span>
+            FinAuth
+        </div>
+        <div class="nav-links">
+            <button id="nav-signin-btn" class="btn btn-primary">Sign In</button>
+        </div>
+    </nav>
+
+    <main class="hero">
+        <div class="hero-content animate-fade-up">
+            <h1>The Future of <br>Seamless Lending</h1>
+            <p>Experience instant access to credit with our secure, AI-powered verification system. Join thousands of users who trust FinAuth for their financial needs.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button onclick="document.getElementById('nav-signin-btn').click()" class="btn btn-primary">Get Started</button>
+                <button class="btn btn-outline">Learn More</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Sign In Modal -->
+    <div id="signin-modal" class="modal-overlay">
+        <div class="modal">
+            <div style="margin-bottom: 1.5rem;">
+                <span class="material-icons-round" style="font-size: 3rem; color: var(--accent-color);">lock_person</span>
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Securely access your financial dashboard</p>
+            
+            <button id="sso-login-btn" class="sso-btn">
+                <span class="material-icons-round" style="color: var(--accent-color);">verified_user</span>
+                Sign in with FinAuth
+            </button>
+            
+            <button class="btn btn-outline" style="width: 100%; margin-top: 1rem;" onclick="closeModal()">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        const modal = document.getElementById('signin-modal');
+        const btn = document.getElementById('nav-signin-btn');
+        const ssoBtn = document.getElementById('sso-login-btn');
+
+        btn.onclick = function() {
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+
+        // Close on outside click
+        modal.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        ssoBtn.onclick = function() {
+            // Simulate redirection
+            ssoBtn.innerHTML = '<span class="material-icons-round animate-spin">refresh</span> Redirecting...';
+            setTimeout(() => {
+                window.location.href = 'auth.html';
+            }, 800);
+        }
+    </script>
+
+    <style>
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .animate-spin { animation: spin 1s linear infinite; }
+    </style>
+</body>
+</html>

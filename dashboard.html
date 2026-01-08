@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinAuth - Dashboard</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <span class="material-icons-round">account_balance_wallet</span>
+            FinAuth <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 400; margin-left: 0.5rem;">User Dashboard</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div style="text-align: right;">
+                <div id="display-name" style="font-weight: 600; font-size: 0.9rem;">User</div>
+                <div id="display-country" style="font-size: 0.75rem; color: var(--text-muted);">Country</div>
+            </div>
+            <div style="width: 40px; height: 40px; background: var(--accent-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">
+                <span id="user-initial">U</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-grid">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><span class="material-icons-round" style="margin-right: 0.75rem;">dashboard</span> Overview</a></li>
+                <li><a href="#"><span class="material-icons-round" style="margin-right: 0.75rem;">payments</span> Loans</a></li>
+                <li><a href="#"><span class="material-icons-round" style="margin-right: 0.75rem;">history</span> Transactions</a></li>
+                <li><a href="#"><span class="material-icons-round" style="margin-right: 0.75rem;">account_circle</span> Profile</a></li>
+                <li style="margin-top: 2rem;"><a href="#" onclick="handleSignOut()" style="color: #ef4444;"><span class="material-icons-round" style="margin-right: 0.75rem;">logout</span> Sign Out</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content animate-fade-in">
+            <div style="margin-bottom: 2rem;">
+                <h2>Financial Overview</h2>
+                <p>Welcome back! Here is your financial summary.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card animate-fade-up delay-100">
+                    <span class="material-icons-round" style="color: var(--accent-color); font-size: 2rem; background: #eff6ff; padding: 0.5rem; border-radius: 0.5rem;">account_balance</span>
+                    <div class="stat-value">$12,450</div>
+                    <div class="stat-label">Available Credit Limit</div>
+                </div>
+                <div class="stat-card animate-fade-up delay-200">
+                    <span class="material-icons-round" style="color: var(--success-color); font-size: 2rem; background: #ecfdf5; padding: 0.5rem; border-radius: 0.5rem;">trending_up</span>
+                    <div class="stat-value">785</div>
+                    <div class="stat-label">Credit Score</div>
+                </div>
+                <div class="stat-card animate-fade-up delay-300">
+                    <span class="material-icons-round" style="color: #f59e0b; font-size: 2rem; background: #fffbeb; padding: 0.5rem; border-radius: 0.5rem;">verified</span>
+                    <div class="stat-value" id="kyc-badge">Verified</div>
+                    <div class="stat-label">KYC Status</div>
+                </div>
+            </div>
+
+            <div class="card animate-fade-up delay-300">
+                <h3>Recent Activity</h3>
+                <div style="padding: 2rem; text-align: center; color: var(--text-muted);">
+                    <span class="material-icons-round" style="font-size: 3rem; color: #e2e8f0; margin-bottom: 1rem;">receipt_long</span>
+                    <p>No recent transactions found.</p>
+                    <button class="btn btn-outline" style="margin-top: 1rem;">View All History</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Check Auth
+        const profile = JSON.parse(localStorage.getItem('finauth_user'));
+        if (!profile) {
+            window.location.href = 'index.html';
+        } else {
+            document.getElementById('display-name').textContent = profile.name;
+            document.getElementById('display-country').textContent = profile.country;
+            document.getElementById('user-initial').textContent = profile.name.charAt(0).toUpperCase();
+            document.getElementById('kyc-badge').textContent = profile.kyc === 'verified' ? 'Verified' : 'Pending';
+            if (profile.kyc !== 'verified') {
+                document.getElementById('kyc-badge').style.color = '#ef4444';
+            }
+        }
+
+        function handleSignOut() {
+            localStorage.removeItem('finauth_user');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
